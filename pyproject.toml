@@ -1,0 +1,13 @@
+[project]
+name = "instruqt-analytics"
+version = "0.0.1"
+description = "Hours by internal team and lab efficiency from Instruqt logs and exports"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

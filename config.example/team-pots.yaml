@@ -1,0 +1,40 @@
+# Team pots: the separate allowances of Instruqt hours, and who draws on them.
+# Each event in events.yaml names its pot with `team_pot:` (default below).
+# All numbers here are made up.
+
+default_pot: main
+
+pots:
+  - key: main
+    name: Main
+    kind: Base contract
+    price_usd: 5000
+    start: 2026-01-01
+    end: 2026-12-31
+    track_hours: 500
+    hot_start_hours: 100
+    terms:
+      - Consumption of Tracks up to 500 hours.
+      - Consumption of Hot Starts up to 100 hours.
+    overage:
+      track_usd_per_hour: 15
+      hot_start_usd_per_gbh: 0.10
+    # Readings from Instruqt's dashboard, newest first.
+    readings:
+      - date: 2026-03-25
+        track_hours_used: 31.5
+        hot_start_hours_used: 6.4
+        note: Example reading, the day after the meetup.
+      - date: 2026-03-11
+        track_hours_used: 27.0
+        hot_start_hours_used: 6.4
+
+  - key: regional
+    name: Regional
+    kind: Top-up, on top of the base contract
+    price_usd: 2500
+    start: 2026-01-01
+    end: 2026-12-31
+    track_hours: 250
+    hot_start_hours: 250
+    readings: []

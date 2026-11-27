@@ -1,0 +1,16 @@
+# Raw exports and anything derived from them. Instruqt CSV exports contain
+# names and emails, so none of this is committed.
+data/*
+!data/README.md
+reports/*
+!reports/.gitkeep
+*.db
+*.duckdb
+*.sqlite
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.DS_Store

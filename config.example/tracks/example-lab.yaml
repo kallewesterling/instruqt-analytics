@@ -1,0 +1,27 @@
+# Track details the logs don't carry: challenge titles and time limits.
+slug: example-lab
+org: example-org
+track_id: "examp1etrack"
+# Hours outside an event window (testing, development) count against this team pot.
+team_pot: main
+title: "Example Lab: Four Small Steps"
+# Short name for menus ("<event> - <lab>").
+short_title: Example Lab
+
+challenges:
+  - id: "ch1aaaaaaaaa"
+    slug: getting-started
+    title: Getting Started
+    time_limit_min: 15
+  - id: "ch2bbbbbbbbb"
+    slug: build-it
+    title: Build It
+    time_limit_min: 25
+  - id: "ch3ccccccccc"
+    slug: break-it
+    title: Break It
+    time_limit_min: 25
+  - id: "ch4ddddddddd"
+    slug: fix-it
+    title: Fix It
+    time_limit_min: 30

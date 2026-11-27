@@ -1,0 +1,11 @@
+# Other places to read Instruqt logs from, used by:
+#   python -m instruqt_analytics.sources list|show|import|compare
+#
+# leaderboard: a CTF leaderboard repo that records runs in
+#   reports/<run>/log.txt, runs/<run>/log.txt and ctf.db (table `log`).
+#   It is only ever read: ctf.db is opened read-only.
+#   The INSTRUQT_LEADERBOARD environment variable overrides this path.
+#   Leave it out if you don't have one.
+
+# leaderboard:
+#   path: ~/code/my-ctf-leaderboard

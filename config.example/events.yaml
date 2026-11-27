@@ -1,0 +1,49 @@
+# One entry per event. The cohort is every sandbox whose first log entry
+# falls between start and end (UTC).
+#
+#   key:        short ID, used in URLs and file names
+#   track:      track slug (matches a file in tracks/ if there is one)
+#   title:      shown in the app and the reports
+#   start, end: event window, UTC
+#   timezone:   label and offset from UTC for displayed times
+#   log:        log file the event is read from
+#   team_pot:   which team pot of hours it draws from (see team-pots.yaml)
+#   session:    the scheduled lab time, UTC (start, end). Optional. Used to show how many
+#               sandboxes were still running, and for how long, after the session ended.
+#   exclude_sandboxes: optional list of {id, reason}: facilitator, presenter
+#               and test sandboxes, left out of the event's numbers. Their
+#               hours still count against the team pot, as facilitator and
+#               test hours. Give the evidence in `reason`.
+#
+# This example matches the log that examples/make_example_log.py writes.
+
+- key: example-conference-2026
+  track: example-lab
+  title: Example Conference 2026
+  start: 2026-03-10T12:30:00Z
+  end: 2026-03-10T15:00:00Z
+  timezone:
+    label: Example City (CET)
+    offset_hours: 1
+  log: data/logs/example-lab_2026-03-01_2026-03-31.log
+  team_pot: main
+  session:
+    start: 2026-03-10T13:00:00Z
+    end: 2026-03-10T15:00:00Z
+  exclude_sandboxes:
+    - id: facil1tat0r0
+      reason: "Facilitator's screen, started before the players."
+
+- key: example-meetup-2026
+  track: example-lab
+  title: Example Meetup
+  start: 2026-03-24T16:30:00Z
+  end: 2026-03-24T18:30:00Z
+  timezone:
+    label: Example City (CET)
+    offset_hours: 1
+  log: data/logs/example-lab_2026-03-01_2026-03-31.log
+  team_pot: regional
+  session:
+    start: 2026-03-24T17:00:00Z
+    end: 2026-03-24T18:30:00Z

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instruqt analytics</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav class="side" aria-label="Main">
+  <div class="rail-mark" aria-hidden="true"><!--brand:mark--><svg viewBox="0 0 20 20"><path d="M3 16.5h14M5.5 13.5v-4M10 13.5v-8M14.5 13.5v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><!--/brand:mark--></div>
+  <div class="brand"><!--brand:logo--><span class="wordmark">Instruqt analytics</span><!--/brand:logo--><small><!--brand:name--><!--/brand:name--></small></div>
+  <div class="nav">
+    <a href="#/overview" data-page="overview" data-label="Overview"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav-label">Overview</span></a>
+    <a href="#/compare" data-page="compare" data-label="Compare"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 16.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="10" width="2.6" height="6.5" rx=".6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.7" y="6" width="2.6" height="10.5" rx=".6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.4" y="3" width="2.6" height="13.5" rx=".6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav-label">Compare</span></a>
+    <a href="#/pots" data-page="pots" data-label="Team pots"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="5.5" rx="6" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.5v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5.5M4 10v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav-label">Team pots</span></a>
+    <a href="#/logs" data-page="logs" data-label="Logs"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 8l2.5 2L6 12M10.5 12.5H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav-label">Logs</span></a>
+    <a href="#/labs" data-page="labs" data-label="Labs"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M8 2.5h4M8.6 2.5v5L4 15.6A1.3 1.3 0 0 0 5.2 17.5h9.6a1.3 1.3 0 0 0 1.2-1.9L11.4 7.5v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 12.5h7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav-label">Labs</span></a>
+  </div>
+  <button type="button" class="collapse" id="sideCollapse" data-label="Show menu" aria-label="Hide the menu" aria-expanded="true">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 8l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="nav-label">Hide menu</span></button>
+</nav>
+
+<div class="app">
+  <!-- Overview -->
+  <div class="page" id="page-overview" hidden>
+    <header class="bar">
+      <div id="banner" class="banner" hidden></div>
+      <label class="pick">Event <select id="event"></select></label>
+      <div class="spacer"></div>
+      <div class="export">
+        <button id="exportBtn" aria-haspopup="true" aria-expanded="false">Export</button>
+        <div class="menu" id="exportMenu" hidden>
+          <a id="exShare" href="#">Shareable HTML <small>no identifiers, safe to send</small></a>
+          <a id="exInternal" href="#">Internal HTML <small>includes sandbox IDs</small></a>
+          <a id="exPrint" href="#" target="_blank">Print or save as PDF <small>opens the shareable report</small></a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="status" class="status"></div>
+      <section class="head"><h1 id="title">Loading…</h1><p id="subtitle"></p></section>
+      <div class="tiles" id="tiles"></div>
+      <p class="note" id="excludedNote" hidden></p>
+      <div class="grid2">
+        <section class="card">
+          <h2>How far people got</h2>
+          <p class="sub">Click a challenge to list the sandboxes that stopped there.</p>
+          <div id="funnel"></div>
+        </section>
+        <section class="card">
+          <h2>Time on each challenge</h2>
+          <p class="sub">One dot per sandbox · tick = median · red dashes = time limit. Click a dot for that sandbox.</p>
+          <div id="times"></div>
+        </section>
+      </div>
+      <section class="card">
+        <h2>Sandboxes over time</h2>
+        <p class="sub">Running against still before their last Check, Skip or Next. The gap is time spent after the last action (an upper bound).</p>
+        <div class="key"><span style="--c:var(--s1)">Running</span><span style="--c:var(--s2)">Before last action</span></div>
+        <div id="timeline"></div>
+        <p class="note" id="idleNote"></p>
+      </section>
+      <section class="card" id="standingsCard">
+        <h2>Standings</h2>
+        <p class="sub">Ranked by challenges solved (passed without skipping), then by time from starting the lab to the last one. Click a row for that sandbox.</p>
+        <div class="scroll"><table id="standings" class="clickable"></table></div>
+      </section>
+      <section class="card">
+        <h2>Progress over time</h2>
+        <p class="sub">One row per sandbox, in standings order. Bars show which challenge was open; dots are solved challenges, crosses skips, red ticks failed Checks. Hover for details, click a row for that sandbox.</p>
+        <div class="key" id="progressKey"></div>
+        <div id="progress" class="scroll"></div>
+      </section>
+      <section class="card">
+        <h2>Stage by stage</h2>
+        <div class="scroll"><table id="stages"></table></div>
+        <p class="note">Median time runs from a challenge being ready to passing, skipping or moving on. "First try" counts sandboxes whose first Check on that challenge passed, out of those that ran one.</p>
+      </section>
+      <section class="card" id="stuckCard">
+        <h2>Where people got stuck</h2>
+        <p class="sub">The message each failed Check showed, grouped when only a typed value, digest or number differs. Click a message to see which sandboxes hit it.</p>
+        <div id="stuck"></div>
+      </section>
+      <section class="card" id="sandboxes">
+        <div class="tablehead"><h2>Sandboxes</h2><div class="chips" id="filters"></div></div>
+        <div class="scroll"><table id="sbTable"></table></div>
+      </section>
+      <section class="card" id="failCard">
+        <h2>Failed skips</h2>
+        <p class="sub">Solve scripts that exited with an error, grouped by the last line they printed. Click a row to see the log around each one.</p>
+        <div class="scroll"><table id="failTable" class="clickable"></table></div>
+      </section>
+      <section class="card" id="defs" hidden>
+        <h2>How these numbers are worked out</h2>
+        <dl class="defs" id="defsList"></dl>
+      </section>
+      <footer class="foot" id="foot" hidden></footer>
+    </main>
+  </div>
+
+  <!-- Labs -->
+  <div class="page" id="page-labs" hidden>
+    <header class="bar"><h1 class="pagetitle">Labs</h1>
+      <label class="pick">Lab <select id="labPick"></select></label></header>
+    <main>
+      <div class="head"><h1 id="labTitle"></h1><p id="labSub"></p></div>
+      <div class="tiles" id="labTiles"></div>
+      <div class="grid2">
+        <section class="card"><h2>Where the hours went</h2>
+          <p class="sub">Every sandbox hour in this lab's logs, by month the sandbox started. Build and testing is any sandbox that started outside an event window.</p>
+          <p class="why"><b>Why it matters:</b> this is the lab's whole cost, not just its events. Build and testing is a fixed cost that every reuse spreads thinner, so a lab that keeps needing build hours after it has run is being reworked.</p>
+          <div class="key" id="labKeyH"></div><div id="labHours"></div></section>
+        <section class="card"><h2>Hours per stage passed, by event</h2>
+          <p class="sub">Each event's sandbox hours divided by the stages its sandboxes passed without skipping. The dashed line is the lab across all events.</p>
+          <p class="why"><b>Why it matters:</b> it compares rooms fairly when few people finish. An event well above the line got less progress for its hours: a harder room, a shorter slot, or sandboxes left running.</p>
+          <div id="labPerStage"></div></section>
+      </div>
+      <section class="card"><h2>Stages, every event pooled</h2>
+        <p class="sub">Of the sandboxes that reached each stage: how many passed it, skipped it, or stopped there. Hover a bar for the numbers.</p>
+        <p class="why"><b>Why it matters:</b> pooling every event shows which stage is the wall rather than which room had a bad day. A stage where few pass, many fail their first check, or most run over the limit is the first place to rework the content, the hints or the time limit. Everything after a wall goes unplayed.</p>
+        <div class="key" id="labKeyS"></div><div id="labStages"></div>
+        <div class="scroll"><table id="labStageTable"></table></div>
+        <p class="note">First check passed: of the sandboxes that pressed Check on the stage, the share whose first Check passed. Over the limit: share of timed attempts longer than the stage's time limit, where the limit is known (config/tracks/).</p></section>
+      <section class="card"><h2>Getting started</h2>
+        <p class="sub">When each sandbox reached the first challenge, in minutes from the session start (config/events.yaml). One row per event with session times; the tick is the room's median, and dots more than 15 minutes after it are stragglers.</p>
+        <p class="why"><b>Why it matters:</b> the minutes before anyone plays come out of the lab's time. A room that takes 30 minutes to get going has a third less time than the lab was designed for, and stragglers usually need a facilitator to catch them up.</p>
+        <div id="labArrivals"></div></section>
+      <section class="card"><h2>Still playing over time</h2>
+        <p class="sub">Of each event's sandboxes that reached the first challenge, the share still in play: past the first challenge's start and not yet past their last press of Check, Skip or Next. By minutes from the session start. Dashed lines mark each session's end.</p>
+        <p class="why"><b>Why it matters:</b> it shows when rooms lose people. A steady fall in the middle points at a stage that stops people; a cliff at a break shows who didn't come back; a long tail after the end is sandboxes still costing hours.</p>
+        <div class="key" id="labKeyP"></div><div id="labPlaying"></div></section>
+      <section class="card"><h2>Sandboxes nobody used</h2>
+        <p class="sub">Hours per event in sandboxes that never reached the first challenge (unclaimed Hot Starts, abandoned starts) or reached it but never had Check, Skip or Next pressed.</p>
+        <p class="why"><b>Why it matters:</b> these hours bought nothing. Most of it is usually an oversized Hot Start pool, which is a setting you can change before the next event; the rest is people opening the invite twice or leaving.</p>
+        <div class="key" id="labKeyU"></div><div id="labUnused"></div></section>
+      <section class="card"><h2>Events</h2><div class="scroll"><table id="labEvents" class="clickable"></table></div></section>
+    </main>
+  </div>
+
+  <!-- Compare -->
+  <div class="page" id="page-compare" hidden>
+    <header class="bar"><h1 class="pagetitle">Compare</h1>
+      <label class="pick">Lab <select id="lab"></select></label></header>
+    <main>
+      <h2 class="pagesub">All events</h2>
+      <p class="sub">Every workshop, across labs. "Wasted" is sandbox time more than 15 minutes after each sandbox's last action. Session columns need the event's session times in <code>config/events.yaml</code>. Click a column to sort, a row to open the event. Sandboxes in brackets were left out (facilitators and tests).</p>
+      <section class="card"><h2>Headline numbers</h2><div class="scroll"><table id="allTable" class="clickable"></table></div></section>
+      <h2 class="pagesub">One lab, event by event</h2>
+      <p class="sub">Every event run on the lab picked above, side by side, oldest first. Shares are of each event's own sandboxes.</p>
+      <section class="card"><h2>Headline numbers</h2><div class="scroll"><table id="cmpTable" class="clickable"></table></div>
+        <p class="note" id="cmpNote"></p></section>
+      <section class="card"><h2>How far people got</h2>
+        <p class="sub">Sandboxes that reached each challenge, across every event of this lab. Each bar is split by event; hover for the numbers.</p>
+        <div class="key" id="cmpKeyF"></div><div id="cmpFunnel"></div></section>
+      <section class="card"><h2>Time on each challenge</h2>
+        <p class="sub">One dot per sandbox, coloured by event · tick = median across all events · red dashes = time limit.</p>
+        <div class="key dots" id="cmpKeyT"></div><div id="cmpSpread"></div></section>
+      <section class="card"><h2>Sandboxes over time</h2>
+        <p class="sub">Running sandboxes per event, lined up on the session start (or the first sandbox, where no session time is set). Dashed lines mark each session's end.</p>
+        <div class="key" id="cmpKeyL"></div><div id="cmpTimeline"></div></section>
+      <div class="grid2">
+        <section class="card"><h2>Reached each challenge</h2><p class="sub">Share of the event's sandboxes whose challenge was set up.</p>
+          <div class="key" id="cmpKey1"></div><div id="cmpReached"></div></section>
+        <section class="card"><h2>Solved each challenge</h2><p class="sub">Share of the event's sandboxes that passed it without skipping.</p>
+          <div class="key" id="cmpKey2"></div><div id="cmpSolved"></div></section>
+      </div>
+      <section class="card"><h2>Median minutes on each challenge</h2><p class="sub">From the challenge being ready to passing, skipping or moving on. Red dashes are the time limit, where known.</p>
+        <div class="key" id="cmpKey3"></div><div id="cmpTimes"></div></section>
+    </main>
+  </div>
+
+  <!-- Team pots -->
+  <div class="page" id="page-pots" hidden>
+    <header class="bar"><h1 class="pagetitle">Team pots</h1></header>
+    <main>
+      <p class="sub">Instruqt hours come in separate allowances. Each event draws from one team pot (set in <code>config/events.yaml</code>); hours outside an event count against the track's pot, or the default pot (<code>default_pot</code> in <code>config/team-pots.yaml</code>).</p>
+      <div id="pots"></div>
+      <section class="card">
+        <h2>What the logs cover</h2>
+        <div class="scroll"><table id="coverage"></table></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Logs -->
+  <div class="page" id="page-logs" hidden>
+    <header class="bar"><h1 class="pagetitle">Logs</h1></header>
+    <main>
+      <section class="card">
+        <h2>Log pulls</h2>
+        <p class="sub">Files in <code>data/logs/</code>, from <code>scripts/pull-logs.sh</code>. Click one to read it.</p>
+        <div class="scroll"><table id="pullTable" class="clickable"></table></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<aside id="drawer" class="drawer" hidden>
+  <button class="close" id="drawerClose" aria-label="Close">×</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<div id="modal" class="modal" hidden>
+  <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header><h2 id="modalTitle"></h2><button class="close" id="modalClose" aria-label="Close">×</button></header>
+    <div id="modalTools" class="tools"></div>
+    <div id="modalBody" class="modalbody"></div>
+  </div>
+</div>
+<div id="pop" class="pop" hidden></div>
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

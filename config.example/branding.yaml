@@ -1,0 +1,8 @@
+# Optional. Without this file the app shows a plain "Instruqt analytics" wordmark.
+#   name: caption under the logo
+#   logo: SVG shown at the top of the menu (inherits the text colour if it uses currentColor)
+#   mark: small SVG shown when the menu is collapsed
+
+# name: Instruqt analytics
+# logo: config/branding/logo.svg
+# mark: config/branding/mark.svg

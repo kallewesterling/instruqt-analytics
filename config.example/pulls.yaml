@@ -1,0 +1,10 @@
+# One pull per track, used by: scripts/pull-logs.sh --batch config/pulls.yaml
+#
+#   track: track slug
+#   start: UTC timestamp to pull from
+#   end:   UTC timestamp to stop at (leave out for "now")
+#   note:  for humans
+
+- track: example-lab
+  start: 2026-03-01T00:00:00Z
+  note: Example Conference 2026, with build and testing before it
