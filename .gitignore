@@ -1,3 +1,7 @@
+# Your own config (real events, contract terms, branding). Start it from
+# config.example/. Never committed.
+/config/
+
 # Raw exports and anything derived from them. Instruqt CSV exports contain
 # names and emails, so none of this is committed.
 data/*

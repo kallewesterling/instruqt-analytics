@@ -31,14 +31,24 @@ Open http://localhost:8765 and pick an event. The screenshots in [the web app gu
 4. **Set up team pots** (optional). If your Instruqt hours come in separate allowances, list them in `config/team-pots.yaml` and name one per event.
 5. **Open the app**, or export a report for an event (see [Reports](reports.md)).
 
-`data/` and `reports/` are git-ignored, because Instruqt exports and anything built from them can contain participants' names and emails. Keep personal information out of `config/` too: refer to sandboxes by ID.
+`config/`, `data/` and `reports/` are git-ignored, because your config describes real events and contracts, and Instruqt exports and anything built from them can contain participants' names and emails.
+
+### Keeping private words out of commits
+
+Even with `config/` ignored, a real name can slip into a commit: an example in the docs, a comment, a commit message. To catch that before it reaches GitHub, list the words in `config/private-terms.txt` (names, customers, internal tools, contract figures; one per line) and install the pre-push check:
+
+```
+scripts/check-private-terms.sh --install-hook
+```
+
+From then on, every push checks each commit's files and message against those words, plus every 12-character ID in `config/*.yaml`, and stops the push if any turn up. Run `scripts/check-private-terms.sh` by itself to check the current commit.
 
 ## What's in the repo
 
 | Path | Holds |
 | --- | --- |
 | `src/instruqt_analytics/` | The package: `sandboxes.py` (log parsing), `data.py` (event and lab numbers), `report.py` (exported HTML), `serve.py` and `web/` (the web app), `sources.py` (reading a CTF leaderboard's logs), `config.py` (the YAML files) |
-| `scripts/` | `pull-logs.sh` (bounded log pulls), `metrics-doc.py` (writes `docs/metrics.md`), `export-public.sh` (copies the last commit without `config/` and checks it for terms from `config/private-terms.txt`, for keeping a public copy of a private repo) |
+| `scripts/` | `pull-logs.sh` (bounded log pulls), `metrics-doc.py` (writes `docs/metrics.md`), `check-private-terms.sh` (a pre-push check, see below) |
 | `config/` | Your inputs (create it from `config.example/`) |
 | `config.example/` | A made-up set of the same files |
 | `examples/` | `make_example_log.py` |
