@@ -48,7 +48,7 @@ From then on, every push checks each commit's files and message against those wo
 | Path | Holds |
 | --- | --- |
 | `src/instruqt_analytics/` | The package: `sandboxes.py` (log parsing), `data.py` (event and lab numbers), `report.py` (exported HTML), `serve.py` and `web/` (the web app), `sources.py` (reading a CTF leaderboard's logs), `config.py` (the YAML files) |
-| `scripts/` | `pull-logs.sh` (bounded log pulls), `metrics-doc.py` (writes `docs/metrics.md`), `check-private-terms.sh` (a pre-push check, see below) |
+| `scripts/` | `pull-logs.sh` (bounded log pulls), `demo.py` (the app on the example data, in a temporary copy), `smoke_test.py` (end-to-end check on the example), `screenshots.sh` (regenerates `docs/images/`), `metrics-doc.py` (writes `docs/metrics.md`), `check-private-terms.sh` (a pre-push check, see below) |
 | `config/` | Your inputs (create it from `config.example/`) |
 | `config.example/` | A made-up set of the same files |
 | `examples/` | `make_example_log.py` |

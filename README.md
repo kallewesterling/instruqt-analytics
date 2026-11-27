@@ -53,7 +53,7 @@ Instruqt exports and logs can contain participants' names and emails, so `data/`
 
 ## Status
 
-Early, and built for one team's use first. Issues and pull requests are welcome.
+Early, and built for one team's use first. Issues and pull requests are welcome: [AGENTS.md](AGENTS.md) covers how the code fits together, the privacy rules and the checks to run, for people and coding agents alike.
 
 ## License
 
